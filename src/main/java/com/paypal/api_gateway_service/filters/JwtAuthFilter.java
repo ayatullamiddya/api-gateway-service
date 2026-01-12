@@ -47,7 +47,7 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
             Claims claims = jwtUtil.validateToken(token);
            String username = claims.getSubject();
            String role = (String)claims.get("role");
-           String user_id = (String)claims.get("user_id");
+           String user_id = (String) claims.get("user_id");
             ServerWebExchange exchange1 = exchange.mutate()
                     .request(r -> r
                             .headers(headers -> {
